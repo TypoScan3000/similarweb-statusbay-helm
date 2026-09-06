@@ -35,7 +35,7 @@ Parameter | Description | Default
 `image.pullPolicy` | container image pull policy | `IfNotPresent`
 `extraManifests` | a list of extra Kubernetes manifests that will be deployed alongside the chart | `[]`
 | **Database** |
-`database.type` | `internal` or `external`, internal would start a statefullset with MySQL | `internal`
+`database.type` | `internal` or `external`, internal would start a StatefulSet with MySQL | `internal`
 `database.host` | The hostname of database, redundant if you're using internal database | `127.0.0.1`
 `database.port` | The port of database, redundant if you're using internal database | `3306`
 `database.username` | The username of database | `statusbay`
@@ -52,7 +52,7 @@ Parameter | Description | Default
 `database.internal.persistence.persistentVolumeClaim.storageClass` | Specify the `storageClass` used to provision the volume. Or the default StorageClass will be used(the default). Set it to `-` to disable dynamic provisioning | `-`
 `database.internal.persistence.persistentVolumeClaim.size` | The size of the volume | `1Gi`
 | **redis** |
-`redis.type` | `internal` or `external`, internal would start a statefullset with Redis | `internal`
+`redis.type` | `internal` or `external`, internal would start a StatefulSet with Redis | `internal`
 `redis.host` | The hostname of Redis, redundant if you're using internal Redis | `127.0.0.1`
 `redis.port` | The port of redis, redundant if you're using internal redis | `6379`
 `redis.password` | The password of Redis | ``
@@ -89,7 +89,7 @@ Parameter | Description | Default
 `serviceAccount.create` | Specifies whether a ServiceAccount should be created | `true`
 `serviceAccount.name` | The name of the ServiceAccount to use  | ``
 | **UI** |
-`ui.create` | If true, UI server will be deploy | `true`
+`ui.create` | If true, UI server will be deployed | `true`
 `ui.replicas` | The replica count of the UI webserver | `2`
 `ui.annotations` | The annotations to be used in the UI deployment | `{}`
 `ui.image.repository` | UI container image repository | `similarweb/statusbay-ui`
@@ -99,11 +99,11 @@ Parameter | Description | Default
 `ui.application.log.gelf_address` | The address to ship logs to an external system | undefined
 `ui.resources` | The [resources] to allocate for the UI containers | undefined
 | **API** |
-`api.create` | If true, api server will be deploy | `true`
+`api.create` | If true, api server will be deployed | `true`
 `api.replicas` | The replica count | `2`
 `api.annotations` | The annotations used in api deployment | `{}`
 `api.application.log.level` | The application log level | `info`
-`api.application.log.gelf_address` | The address for ship the log out for external system | undefined
+`api.application.log.gelf_address` | The address to ship the log to an external system | undefined
 `api.application.metrics.datadog.api_key` | The datadog provider api key |
 `api.application.metrics.datadog.app_key` | The datadog provider app key |
 `api.application.metrics.datadog.cache_expiration` | The metric response cache expiration | undefined
@@ -115,14 +115,14 @@ Parameter | Description | Default
 `api.application.alerts.pingdom.token` | The Pingdom token auth | undefined
 `api.resources` | The [resources] to allocate for container | undefined
 | **Watcher** |
-`watcher.kubernetes.create` | If true, Kubernetes watcher will be deploy | `true`
+`watcher.kubernetes.create` | If true, Kubernetes watcher will be deployed | `true`
 `watcher.kubernetes.cluster_name` | The cluster name | `default`
 `watcher.kubernetes.annotations` | The annotations used in api deployment | `{}`
 `watcher.kubernetes.application.log.level` | The application log level | `info`
-`watcher.kubernetes.application.log.gelf_address` | The address for ship the log out for external system | undefined
+`watcher.kubernetes.application.log.gelf_address` | The address to ship the log to an external system | undefined
 `watcher.kubernetes.application.ui.base_url` | The Statusbay UI endpoint | `defaults to ingress.ui.host setting through the configmap`
 `watcher.kubernetes.application.applies.save_interval` | The interval time to save applies to DB | `2s`
-`watcher.kubernetes.application.applies.max_apply_time` | The maximum wacher time to waite until apply finish | `10m`
-`watcher.kubernetes.application.applies.check_finish_delay` | The time delay until the wacher check the apply status | `5s`
+`watcher.kubernetes.application.applies.max_apply_time` | The maximum watcher time to wait until apply finish | `10m`
+`watcher.kubernetes.application.applies.check_finish_delay` | The time delay until the watcher check the apply status | `5s`
 `watcher.kubernetes.application.applies.collect_data_after_apply_finish` | The time that the watcher continue collect data when apply finish | `10s`
 `watcher.kubernetes.resources` | The [resources] to allocate for container | undefined
